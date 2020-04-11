@@ -1,0 +1,38 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+
+{% block title %}
+   {{ round_number }} . TUR
+
+{% endblock %}
+
+{% block content %}
+
+
+<p>
+    Grubunuz : <b>{% if your_color == 'KIRMIZI' %}
+      <p style="color: red; font-size:100%;"> KIRMIZI </p>
+    {% else %}
+      <p style="color: blue; font-size:100%"> MAVİ </p>
+    {% endif %} </b></p>
+
+
+ <p> Partnerinizin grubu : <b>{% if partner_color == 'KIRMIZI' %}
+      <p style="color: red; font-size:100%;"> KIRMIZI </p>
+    {% else%}
+      <p style="color: blue; font-size:100%"> MAVİ </p>
+
+    {% endif %} </b></p>
+ <p>
+
+<p>
+    Bu turun ilk Alıcısı sizsiniz.
+<p>
+    Sadece "next" butonuna basınız.
+
+</p>
+    <p>{% next_button %}</p>
+    {% include Constants.table_template %}
+
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+
+
+{% block title %}
+<div class="card bg-light instructions" xmlns="http://www.w3.org/1999/html">
+    <div class="card-body">
+
+ Welcome to our experiment.
+{% endblock %}
+
+{% block content %}
+
+</p>
+
+    </h3>
+<p>
+<p>
+        Welcome to our experiment.
+<p>
+
+        There will be <strong>10 rounds</strong> and each round has <strong>7 periods</strong>.
+        <img src="{% static "image2.png" %}"/>
+
+        <p>
+        Each period, you will be assigned to a number in the sequence.
+        You will be a Decider if this is your turn and the next person on the line will be a Receiver. You will be a Receiver the next period.
+        <p>
+            <style>
+                .asd {
+                    text-indent: initial;
+                 }
+            </style>
+                <body>
+                    <div class ="asd">
+                         <ul style="list-style-type:hoop;">
+                            <li>Deciders are endowed with 9 units; Receivers with 1 unit.
+                             </li>
+                             <li>A Decider will choose which part of her/his endowment (0-7) to transfer to the Receiver.
+                             </li>
+                             <li>Receiver will only get the transfer.
+                             </li>
+                             <li>Transfer made T will determine the outcome for the Decider and Receiver:
+                             </li>
+                                <style>
+                                        .sudo {
+                                            text-indent: 90px;
+                                              }
+                                </style>
+                                         <body>
+                                                <div class ="sudo">
+                                                    <ul style="list-style-type:circle;">
+                                                        <li> Receiver will have ER = 1 + T.
+                                                        </li>
+                                                        <li> Decider will have ED = 9 - T.
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                        </body>
+                             <li>Everyone in the sequence will be a Decider and a Receiver except for the first and the last on the line.
+                             </li>
+                                <style>
+                                        .gvk {
+                                            text-indent: 90px;
+                                              }
+                                </style>
+                                         <body>
+                                                <div class ="gvk">
+                                                    <ul style="list-style-type:circle;">
+                                                        <li> If you are the first in the line, you will be a Receiver but not a Decider in that particular round. You will be given 2 units as your outcome for being a Decider ED = 2.
+                                                         </li>
+                                                        <li> If you are the last in the line, you will be a Decider but not a Receiver in that particular round. You will be given the average outcome of the previous Receivers ER = Average(ER).
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                        </body>
+                             <li>The Decider in each period will be informed about the transfers made in previous periods.
+                             </li>
+                         </ul>
+                    </div>
+                </body>
+        <p>
+        Each round, a new sequence will be randomly determined and the partners you match with as a Receiver and as a Decider may be different .
+        <p>
+        At the end of each round, your payoff for that particular round will be ED x ER = (9 - Tj)x(1 + Ti)
+        <p>
+        The table below gives earnings for each possible combination. You can check your possible payoffs based on your partner's transfers.
+</p>
+        <img src="{% static "image.png" %}"/>
+<p>
+        <p>
+<p>
+        Click <strong>"next"</strong> to start the transfer game.
+<p>
+    {% next_button %}
+    {% include Constants.table_template %}
+</p>
+</div>
+</div>
+
+
+{% endblock %}
+

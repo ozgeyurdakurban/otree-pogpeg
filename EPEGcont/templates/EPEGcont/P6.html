@@ -1,0 +1,78 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+   {{ round_number }} . ROUND
+<p>
+     5. Period
+{% endblock %}
+
+{% block content %}
+<p>
+<style type="text/css">
+.tg  {border-collapse:collapse;border-spacing:0;border-color:#ccc;}
+.tg td{font-family:Arial, sans-serif;font-size:14px;padding:8px 1px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:#ccc;color:#333;background-color:#fff;}
+.tg th{font-family:Arial, sans-serif;font-size:14px;font-weight:normal;padding:8px 1px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:#ccc;color:#333;background-color:#f0f0f0;}
+.tg .tg-0l91{font-weight:bold;font-size:14px;font-family:"Comic Sans MS", cursive, sans-serif !important;;border-color:#000000;text-align:left;vertical-align:top}
+.tg .tg-pl7n{font-weight:bold;font-size:14px;font-family:"Comic Sans MS", cursive, sans-serif !important;;border-color:#000000;text-align:center;vertical-align:top}
+.tg .tg-l5w2{font-size:14px;font-family:"Comic Sans MS", cursive, sans-serif !important;;border-color:#000000;text-align:center;vertical-align:top}
+</style>
+<table class="tg">
+  <tr>
+    <th class="tg-0l91">Sequence</th>
+    <th class="tg-pl7n">1</th>
+    <th class="tg-pl7n" colspan="2">2</th>
+    <th class="tg-pl7n" colspan="2">3</th>
+    <th class="tg-pl7n" colspan="2">4</th>
+    <th class="tg-pl7n" colspan="2">5</th>
+    <th class="tg-pl7n" colspan="2">6</th>
+    <th class="tg-pl7n" colspan="2">7</th>
+    <th class="tg-pl7n">8</th>
+  </tr>
+  <tr>
+    <td class="tg-0l91">Roles</td>
+    <td class="tg-pl7n">Receiver</td>
+    <td class="tg-pl7n">Decider</td>
+    <td class="tg-pl7n">Receiver</td>
+    <td class="tg-pl7n">Decider</td>
+    <td class="tg-pl7n">Receiver</td>
+    <td class="tg-pl7n">Decider</td>
+    <td class="tg-pl7n">Receiver</td>
+    <td class="tg-pl7n">Decider</td>
+    <td class="tg-pl7n">Receiver</td>
+    <td class="tg-pl7n">Decider</td>
+    <td class="tg-pl7n">Receiver</td>
+    <td class="tg-pl7n">Decider</td>
+    <td class="tg-pl7n">Receiver</td>
+    <td class="tg-pl7n">Decider</td>
+  </tr>
+  <tr>
+    <td class="tg-0l91">Transfers</td>
+    <td class="tg-l5w2" colspan="2">{{group.sent_2}}</td>
+    <td class="tg-l5w2" colspan="2">{{group.sent_3}}</td>
+    <td class="tg-l5w2" colspan="2">{{group.sent_4}}</td>
+    <td class="tg-l5w2" colspan="2">{{group.sent_5}}</td>
+    <td class="tg-l5w2" colspan="2"></td>
+    <td class="tg-l5w2" colspan="2"></td>
+    <td class="tg-l5w2" colspan="2"></td>
+  </tr>
+
+</table>
+<p>
+
+<p>
+    You are Decider in this period and you have {{Constants.endowment_Decider}}.
+    How much of your {{Constants.endowment_Decider}} do you transfer (0-7)?
+    {% formfield group.sent_6 label=prompt %}
+<p>
+    How much do you expect to be given (0-7)?
+</p>
+
+    {% formfield group.expect_6 label=prompt %}
+
+
+
+    <p>{% next_button %}</p>
+    {% include Constants.table_template %}
+
+{% endblock %}

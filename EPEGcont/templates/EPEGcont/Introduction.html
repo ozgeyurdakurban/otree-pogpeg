@@ -1,0 +1,22 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+   {{ round_number }} . ROUND
+{% endblock %}
+
+{% block content %}
+
+
+</p>
+        Click "next" to start the transfer game for round-{{ round_number }} .
+</p>
+
+    {% next_button %}
+    {% include Constants.table_template %}
+</p>
+
+
+
+{% endblock %}
+

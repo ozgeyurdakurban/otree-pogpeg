@@ -1,0 +1,114 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+ End of round, Results
+{% endblock %}
+
+{% block content %}
+{% if player.role == 'A' %}
+
+<p>
+
+<strong> Your Results : </strong>
+
+<style type="text/css">
+.tg  {border-collapse:collapse;border-spacing:0;}
+.tg td{font-family:Arial, sans-serif;font-size:14px;padding:10px 5px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:black;}
+.tg th{font-family:Arial, sans-serif;font-size:14px;font-weight:normal;padding:10px 5px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:black;}
+.tg .tg-0lax{text-align:left;vertical-align:top}
+</style>
+<table class="tg">
+  <tr>
+    <th class="tg-0lax"></th>
+    <th class="tg-0lax"><strong>Role</strong></th>
+    <th class="tg-0lax"><strong>Transfer</strong></th>
+    <th class="tg-0lax"><strong>Earnings</strong></th>
+  </tr>
+  <tr>
+    <td class="tg-0lax"><strong>Period 1</strong></td>
+    <td class="tg-0lax">Decider</td>
+    <td class="tg-0lax">{{ group.sent_amount }}</td>
+    <td class="tg-0lax">{{ player1_period1_amount }}</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax"><strong>Period 2</strong></td>
+    <td class="tg-0lax">Receiver</td>
+    <td class="tg-0lax">{{ group.sent_back_amount }}</td>
+    <td class="tg-0lax">{{ player1_period2_amount }}</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax" colspan="3"><strong>Payoff (ED x ER)</strong></td>
+    <td class="tg-0lax"><strong>{{ player.payoff }}</strong></td>
+  </tr>
+</table>
+        <p>
+            You were the first Decider.
+            You sent your partner <strong> {{ group.sent_amount }}</strong>, then
+            your earnings were <strong>{{ player1_period1_amount }}</strong> at the end of the period 1.
+        </p>
+            Your partner sent you <strong> {{ group.sent_back_amount }}</strong>,
+            then you got <strong>{{ player1_period2_amount }}</strong> at the end of the period 2.
+        </p>
+            Your payoffs in this round = <strong> {{ player.payoff }}</strong>.
+
+
+
+        {% else %}
+
+        <p>
+<strong> Your Results : </strong>
+
+
+<style type="text/css">
+.tg  {border-collapse:collapse;border-spacing:0;}
+.tg td{font-family:Arial, sans-serif;font-size:14px;padding:10px 5px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:black;}
+.tg th{font-family:Arial, sans-serif;font-size:14px;font-weight:normal;padding:10px 5px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:black;}
+.tg .tg-0lax{text-align:left;vertical-align:top}
+</style>
+<table class="tg">
+  <tr>
+    <th class="tg-0lax"></th>
+    <th class="tg-0lax"><strong>Role</strong></th>
+    <th class="tg-0lax"><strong>Transfer</strong></th>
+    <th class="tg-0lax"><strong>Earnings</strong></th>
+  </tr>
+  <tr>
+    <td class="tg-0lax"><strong>Period 1</strong></td>
+    <td class="tg-0lax">Receiver</td>
+    <td class="tg-0lax">{{ group.sent_amount }}</td>
+    <td class="tg-0lax">{{ player2_period1_amount }}</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax"><strong>Period 2</strong></td>
+    <td class="tg-0lax">Decider</td>
+    <td class="tg-0lax">{{ group.sent_back_amount }}</td>
+    <td class="tg-0lax">{{ player2_period2_amount }}</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax" colspan="3"><strong>Payoff (ED x ER)</strong></td>
+    <td class="tg-0lax"><strong>{{ player.payoff }}</strong></td>
+  </tr>
+</table>
+        <p>
+        <p>
+
+            You were Receiver in the first period.
+            Your partner sent you <strong> {{ group.sent_amount }}</strong>, then
+            you got <strong>{{ player2_period1_amount }}</strong> at the end of the period 1.
+        </p>
+            In the second period, you sent back <strong> {{ group.sent_back_amount }} </strong> to your partner,
+            then your earnings were <strong>{{ player2_period2_amount }}</strong>  at the end of the period 2.
+
+        </p>
+            Your payoffs in this round = <strong> {{ player.payoff }}</strong>.
+        </p>
+
+
+    {% endif %}
+
+    <p>{% next_button %}</p>
+
+{% include Constants.table_template %}
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+   {{ round_number }} . ROUND
+
+{% endblock %}
+
+{% block content %}
+<p>
+    You are the first Receiver.
+<p>
+    So just click next button.
+
+</p>
+
+    <p>{% next_button %}</p>
+    {% include Constants.table_template %}
+
+{% endblock %}

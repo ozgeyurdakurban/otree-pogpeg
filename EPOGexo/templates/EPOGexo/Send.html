@@ -1,0 +1,50 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+   {{ round_number }} . ROUND
+<p>
+
+     1. Period
+{% endblock %}
+
+{% block content %}
+
+
+    <p>Your color : <b>{% if your_color == 'RED' %}
+      <p style="color: red; font-size:100%;"> RED </p>
+    {% else %}
+      <p style="color: blue; font-size:100%"> BLUE </p>
+    {% endif %} </b>
+      </p>
+
+
+    <p>Your partner group : <b>{% if partner_color == 'RED' %}
+      <p style="color: red; font-size:100%;"> RED </p>
+    {% else%}
+      <p style="color: blue; font-size:100%"> BLUE </p>
+    {% endif %}</b>
+
+      </p>
+
+<p>
+    You are Decider in first period and you have {{Constants.endowment_Decider}}.
+    How much of your {{Constants.endowment_Decider}} do you transfer (0-7)?
+<p>
+
+    {% formfield group.sent_amount label=prompt %}
+
+<p>
+    How much do you expect to be given (0-7)?
+</p>
+    {% formfield group.expect_decider label=prompt %}
+
+
+
+    <p>
+    {% next_button %}
+    </p>
+
+    {% include Constants.table_template %}
+
+{% endblock %}

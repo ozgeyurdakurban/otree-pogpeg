@@ -1,0 +1,139 @@
+from otree.api import (
+    models, widgets, BaseConstants, BaseSubsession, BaseGroup, BasePlayer,
+    Currency as c, currency_range
+)
+import random
+
+
+doc = """
+This is a 2-player Poverty Game first introduced by Hammond(1975). 
+The Poverty Game is a version of the standard investment game in which the amount sent by player 1 is tripled.
+It was first proposed by
+<a href="http://econweb.ucsd.edu/~jandreon/Econ264/papers/Berg%20et%20al%20GEB%201995.pdf" target="_blank">
+    Berg, Dickhaut, and McCabe (1995)
+</a>.
+"""
+
+
+class Constants(BaseConstants):
+    name_in_url = 'EPOGcontN'
+    players_per_group = 2
+    num_rounds = 2
+
+    instructions_template = 'EPOGcontN/instructions.html'
+    table_template = 'EPOGcontN/table.html'
+
+    # Initial amount allocated to players+
+    endowment_Decider = c(9)
+    endowment_Receiver = c(1)
+    multiplier = 1
+
+
+class Subsession(BaseSubsession):
+    def creating_session(self):
+        self.group_randomly()
+
+
+class Group(BaseGroup):
+    sent_amount = models.CurrencyField(
+        min=0, max=Constants.endowment_Decider-2,
+        doc="""Amount sent by P1""",
+    )
+    expect_decider = models.CurrencyField(
+        min=0, max=Constants.endowment_Decider-2,
+        doc="""Amount expected by P1""",
+    )
+    sent_back_amount = models.CurrencyField(
+        doc="""Amount sent back by P2""",
+        min=c(0), max=Constants.endowment_Decider-2,
+    )
+    expect_receiver = models.CurrencyField(
+        min=0, max=Constants.endowment_Decider-2,
+        doc="""Amount expected by P2"""
+    )
+
+    def set_payoffs(self):
+        p1 = self.get_player_by_id(1)
+        p2 = self.get_player_by_id(2)
+        p1.payoff = (Constants.endowment_Decider - self.sent_amount) *( Constants.endowment_Receiver + self.sent_back_amount )
+        p2.payoff = (Constants.endowment_Decider - self.sent_back_amount) *( Constants.endowment_Receiver + self.sent_amount )
+
+
+class Player(BasePlayer):
+
+    def role(self):
+        return {1: 'A', 2: 'B'}[self.id_in_group]
+
+
+    dep = models.StringField(choices=['STEM (Science, Technology, Engineering and Mathematics)','HASS (Humanities, Arts and Social Sciences)'],
+                                    widget=widgets.RadioSelectHorizontal, label="department")
+
+    age = models.StringField(choices=['≤24', '25-29', '30-39', '40-54', '≥55'],
+                             widget=widgets.RadioSelectHorizontal,label="age")
+
+    gen = models.StringField(choices=['Female', 'Male'],
+                             widget=widgets.RadioSelectHorizontal, label="gender")
+
+    edu = models.StringField(choices=['Undergraduate' , 'Postgraduate' , 'PhD Student'],
+                                   widget=widgets.RadioSelectHorizontal, label="education")
+
+    eth = models.StringField(choices=['Turkish', 'Kurdish', 'Arabian', 'Armenian', 'Other','Don’t wish to answer'],
+                              widget=widgets.RadioSelectHorizontal, label="ethnicity")
+
+    rel = models.StringField(choices=['Christian ', 'Buddhist' , 'Muslim', 'Jewish','No Religion', 'Other', 'Don’t wish to answer'],
+                                  widget=widgets.RadioSelectHorizontal, label="religion")
+
+    inc = models.StringField(choices= ['500-1000', '1000-2000', '2000-3000', '3000-4000', '4000-5000', '5000+'],
+                                widget=widgets.RadioSelectHorizontal, label="monthly average income level")
+
+    h_inc = models.StringField(choices= ['500-1000', '1000-2000', '2000-3000', '3000-4000', '4000-5000', '5000+'],
+                                widget=widgets.RadioSelectHorizontal, label="monthly average household income level")
+
+
+    env_cons_1 = models.StringField(choices=['Strongly disaggree','Somewhat disagree','Neither agree nor disagree','Somewhat agree','Strongly agree'], widget=widgets.RadioSelectHorizontal, label="The earth's resources are infinite and should be used to the fullest to increase the human standard of living.")
+
+    env_cons_2 = models.StringField(choices=[ 'Strongly disaggree' , 'Somewhat disagree' , 'Neither agree nor disagree' , 'Somewhat agree' , 'Strongly agree' ], widget=widgets.RadioSelectHorizontal, label="Every person should stop increasing their consumption of products so that our resources will last longer.")
+
+    env_cons_3 = models.StringField(choices=[ 'Strongly disaggree' , 'Somewhat disagree' , 'Neither agree nor disagree' , 'Somewhat agree' , 'Strongly agree' ], widget=widgets.RadioSelectHorizontal, label="This country needs more restrictions on residential development (construction of new mall on farmland, new subdivisions ect.).")
+
+    env_cons_4 = models.StringField(choices=[ 'Strongly disaggree' , 'Somewhat disagree' , 'Neither agree nor disagree' , 'Somewhat agree' , 'Strongly agree' ], widget=widgets.RadioSelectHorizontal, label="I attend environmental/conservation group meetings (Green Peace, TEMA etc.).")
+
+    env_cons_5 = models.StringField(choices=[ 'Strongly disaggree' , 'Somewhat disagree' , 'Neither agree nor disagree' , 'Somewhat agree' , 'Strongly agree' ], widget=widgets.RadioSelectHorizontal, label="I have started/joined consumer boycott programs aimed at companies that produce excess pollution.")
+
+    env_cons_6 = models.StringField(choices=[ 'Strongly disaggree' , 'Somewhat disagree' , 'Neither agree nor disagree' , 'Somewhat agree' , 'Strongly agree' ], widget=widgets.RadioSelectHorizontal, label="Whenever no one is looking I litter.")
+
+    env_cons_7 = models.StringField(choices=[ 'Strongly disaggree' , 'Somewhat disagree' , 'Neither agree nor disagree' , 'Somewhat agree' , 'Strongly agree' ], widget=widgets.RadioSelectHorizontal, label="My involvement in environmental activities today will help save the environment for future generations.")
+
+    env_cons_8 = models.StringField(choices=[ 'Strongly disaggree' , 'Somewhat disagree' , 'Neither agree nor disagree' , 'Somewhat agree' , 'Strongly agree' ], widget=widgets.RadioSelectHorizontal, label="The whole pollution issue has never upset me too much, as I feel it’s somewhat overrated.")
+
+    env_cons_9 = models.StringField(choices=[ 'Strongly disaggree' , 'Somewhat disagree' , 'Neither agree nor disagree' , 'Somewhat agree' , 'Strongly agree' ], widget=widgets.RadioSelectHorizontal, label="I get angry when I think about the harm being done to plant and animal life by pollution.")
+
+    env_cons_10 = models.StringField(choices=[ 'Strongly disaggree' , 'Somewhat disagree' , 'Neither agree nor disagree' , 'Somewhat agree' , 'Strongly agree' ], widget=widgets.RadioSelectHorizontal, label="I consume organic products.")
+
+
+    investment_options_1 = models.StringField(choices = ['8₺ with probability %10 and 6,4₺ with probability %90','15,4₺ with probability %10 and 0,4₺ with probability %90'], widget=widgets.RadioSelectHorizontal,label=" " )
+
+    investment_options_2 = models.StringField(choices = ['8₺ with probability %20 and 6,4₺ with probability %80','15,4₺ with probability %20 and 0,4₺ with probability %80'], widget=widgets.RadioSelectHorizontal,label=" " )
+
+    investment_options_3 = models.StringField(choices = ['8₺ with probability %30 and 6,4₺ with probability %70','15,4₺ with probability %30 and 0,4₺ with probability %70'], widget=widgets.RadioSelectHorizontal,label=" " )
+
+    investment_options_4 = models.StringField(choices = ['8₺ with probability %40 and 6,4₺ with probability %60','15,4₺ with probability %40 and 0,4₺ with probability %60'], widget=widgets.RadioSelectHorizontal,label=" " )
+
+    investment_options_5 = models.StringField(choices = ['8₺ with probability %50 and 6,4₺ with probability %50','15,4₺ with probability %50 and 0,4₺ with probability %50'], widget=widgets.RadioSelectHorizontal,label=" " )
+
+    investment_options_6 = models.StringField(choices = ['8₺ with probability %60 and 6,4₺ with probability %70','15,4₺ with probability %60 and 0,4₺ with probability %40'], widget=widgets.RadioSelectHorizontal,label=" " )
+
+    investment_options_7 = models.StringField(choices = ['8₺ with probability %70 and 6,4₺ with probability %30','15,4₺ with probability %70 and 0,4₺ with probability %30'], widget=widgets.RadioSelectHorizontal,label=" " )
+
+    investment_options_8 = models.StringField(choices = ['8₺ with probability %80 and 6,4₺ with probability %20','15,4₺ with probability %80 and 0,4₺ with probability %20'], widget=widgets.RadioSelectHorizontal,label=" " )
+
+    investment_options_9 = models.StringField(choices = ['8₺ with probability %90 and 6,4₺ with probability %10','15,4₺ with probability %30 and 0,4₺ with probability %10'], widget=widgets.RadioSelectHorizontal,label=" " )
+
+    investment_options_10 = models.StringField(choices = ['8₺ with probability %100 and 6,4₺ with probability %0','15,4₺ with probability %100 and 0,4₺ with probability %0'], widget=widgets.RadioSelectHorizontal,label=" " )
+
+    fate = models.StringField(choices=[ 'Strongly disaggree' , 'Somewhat disagree' , 'Neither agree nor disagree' , 'Somewhat agree' , 'Strongly agree' ], widget=widgets.RadioSelectHorizontal, label="I believe in fate and it is not all free will.")
+
+    believe = models.StringField(choices=[ 'Strongly disaggree' , 'Somewhat disagree' , 'Neither agree nor disagree' , 'Somewhat agree' , 'Strongly agree' ], widget=widgets.RadioSelectHorizontal, label="I don't pray alone excluding to attend services/ceremonies at the place of worship.")
+
+
+

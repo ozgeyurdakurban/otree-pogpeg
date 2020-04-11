@@ -1,0 +1,28 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+   {{ round_number }} . ROUND
+<p>
+     1. Period
+{% endblock %}
+
+{% block content %}
+<p>
+    There have been no previous periods in this round.
+<p>
+    You are Decider and you have {{Constants.endowment_Decider}}.
+    How much of your {{Constants.endowment_Decider}} do you transfer (0-7)?
+<p>
+    {% formfield group.sent_2 label=prompt %}
+<p>
+    How much do you expect to be given (0-7)?
+</p>
+    {% formfield group.expect_2 label=prompt %}
+
+
+
+    <p>{% next_button %}</p>
+    {% include Constants.table_template %}
+
+{% endblock %}
